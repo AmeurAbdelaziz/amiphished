@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Check an email for common phishing warning signs, privately in your browser.">
+  <title>amiphished — Email risk checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="detector.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="amiphished home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.7c0 4.5-2.8 7.7-7 9.3-4.2-1.6-7-4.8-7-9.3V6l7-2.5Z"/><path d="m8.8 12.1 2.1 2.1 4.5-4.7"/></svg></span>
+        <span>amiphished<span class="brand-version">v1.0</span></span>
+      </a>
+      <div class="privacy-pill"><span class="privacy-dot"></span> Private by design</div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> EMAIL SECURITY CHECK</div>
+        <h1 id="page-title">Think before<br class="mobile-break"> you <span class="accent-text">click.</span></h1>
+        <p>Spot common phishing red flags before they catch you off guard. Paste an email below to check it.</p>
+      </section>
+
+      <section class="workspace" aria-label="Email analysis tool">
+        <div class="email-panel panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">01 <span class="step-divider">/</span> INPUT</span>
+              <h2>Paste email content</h2>
+            </div>
+            <span class="plain-text-note"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2"/></svg> Analyzed on this device</span>
+          </div>
+          <label class="sr-only" for="email-input">Email message to analyze</label>
+          <textarea id="email-input" placeholder="Paste the sender, subject and message here…" spellcheck="false"></textarea>
+          <div class="input-footer">
+            <span id="character-count">0 characters</span>
+            <button class="text-button" id="clear-button" type="button">Clear <span aria-hidden="true">×</span></button>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="analyze-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m13 13 4 4M6.4 8.7h4.6M8.7 6.4V11"/></svg>
+              Analyze email <span aria-hidden="true">→</span>
+            </button>
+            <p class="action-hint">Your email never leaves this page.</p>
+          </div>
+          <p class="input-error" id="input-error" role="alert" hidden>Please paste email content before analyzing.</p>
+        </div>
+
+        <aside class="result-panel panel" aria-live="polite" aria-label="Analysis result">
+          <div class="panel-heading result-heading">
+            <div>
+              <span class="step-label">02 <span class="step-divider">/</span> RESULT</span>
+              <h2>Risk assessment</h2>
+            </div>
+            <span class="idle-indicator"><span></span> READY</span>
+          </div>
+          <div class="score-area" id="score-area">
+            <div class="score-ring" id="score-ring" role="img" aria-label="No score yet">
+              <div class="score-inner">
+                <span class="score-number" id="score-number">—</span>
+                <span class="score-caption">RISK SCORE</span>
+              </div>
+            </div>
+            <span class="risk-badge risk-idle" id="risk-badge">Awaiting email</span>
+          </div>
+          <div class="indicators">
+            <div class="indicators-title"><h3>Indicators found</h3><span id="indicator-count">0</span></div>
+            <ul id="indicator-list" class="indicator-list">
+              <li class="empty-indicators">Run an analysis to see detected warning signs.</li>
+            </ul>
+          </div>
+          <p class="result-footnote"><span aria-hidden="true">ⓘ</span> This heuristic score can miss threats and does not guarantee an email is safe.</p>
+        </aside>
+      </section>
+
+      <section class="samples" aria-labelledby="samples-title">
+        <div class="samples-heading"><h2 id="samples-title">Try a sample</h2><span>See how the checker works</span></div>
+        <div class="sample-grid">
+          <button class="sample-card sample-legitimate" type="button" data-sample="legitimate">
+            <span class="sample-icon" aria-hidden="true">↗</span><span class="sample-copy"><strong>Everyday update</strong><small>Low risk · Legitimate</small></span><span class="sample-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="sample-card sample-suspicious" type="button" data-sample="suspicious">
+            <span class="sample-icon" aria-hidden="true">!</span><span class="sample-copy"><strong>Account notice</strong><small>Suspicious · Needs a look</small></span><span class="sample-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="sample-card sample-phishing" type="button" data-sample="phishing">
+            <span class="sample-icon" aria-hidden="true">⌁</span><span class="sample-copy"><strong>Urgent alert</strong><small>High risk · Phishing</small></span><span class="sample-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer><span>amiphished <span class="footer-dot">·</span> A simple first step toward safer inboxes.</span><span>v1.0 <span class="footer-dot">·</span> Runs locally in your browser</span></footer>
+  </div>
+</body>
+</html>
